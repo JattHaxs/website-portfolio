@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name - 3D Artist</title>
+  <link rel="icon" href="https://res.cloudinary.com/dl7vrgenz/image/upload/v1747967163/ghummaneditor_h0v1sk.png" type="image/x-icon" />
+
+ <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Your Name - 3D Artist",
+    "url": "https://editentia.com",
+    "logo": "https://res.cloudinary.com/dl7vrgenz/image/upload/v1747967163/ghummaneditor_h0v1sk.png"
+  }
+  </script>
+
+  <meta name="description" content="Your Name 3D Artist - Professional 3D Artist with Exceptional Storytelling..">
+  <meta name="keywords" content="3d Animation, Blender, motion designer, 3D Artist, portfolio, After Effects, Premiere Pro">
+  <meta name="author" content="Ghumman 3D Artist">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      background: #0a0a0a;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    #loader {
+      position: fixed;
+      width: 100%; height: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    #loader span {
+      font-size: 1.5rem;
+      color: #00f7ff;
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(16,16,16,0.9);
+      border-bottom: 1px solid #2c2c2c;
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+    .logo img {
+      height: 50px;
+    }
+    nav {
+      display: flex; gap: 25px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #00f7ff;
+    }
+
+
+    .glow-icon {
+    text-shadow: 0 0 6px #00f7ff, 0 0 12px #00f7ff, 0 0 20px #00f7ff;
+  }
+
+
+  /* Apply this CSS to your main stylesheet */
+
+body::-webkit-scrollbar {
+  width: 10px; /* Width of the scrollbar */
+}
+
+body::-webkit-scrollbar-track {
+  background: #0a0a0a; /* Background of the scrollbar track */
+}
+
+body::-webkit-scrollbar-thumb {
+  background-color: #00f7ff; /* Color of the draggable part */
+  border-radius: 10px; /* Rounded corners */
+  border: 2px solid #0a0a0a; /* Optional border to add contrast */
+}
+
+/* Optional: On hover */
+body::-webkit-scrollbar-thumb:hover {
+  background-color: #00c2cc; /* Slightly darker on hover */
+}
+
+.contact-container {
+      text-align: center;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .icon-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    .icon-box:hover {
+      transform: scale(1.1);
+    }
+
+    .icon-circle {
+      background-color: #1e1e1e;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      margin-bottom: 10px;
+      transition: background-color 0.3s;
+    }
+
+    .icon-box:hover .icon-circle {
+      background-color: #333333;
+    }
+
+    .platform-name {
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      overflow: hidden;
+      z-index: 1;
+    }
+    #particles-js {
+      position: absolute;
+      width: 100%; height: 100%;
+      top: 0; left: 0;
+      z-index: 0;
+    }
+    .hero-text {
+      z-index: 1;
+      max-width: 700px;
+      animation: fadeInDown 1.5s;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      color: #00f7ff;
+      text-shadow: 0 0 12px #00f7ff;
+      line-height: 1.1;
+    }
+    .hero p {
+      color: #ff3b3b;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .contact-btn {
+      margin-top: 30px;
+      background: #00f7ff;
+      color: #000;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 0 15px #00f7ff;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .contact-btn:hover {
+      transform: scale(1.08);
+    }
+
+    section {
+      padding: 60px 30px;
+    }
+    .section-title {
+      font-size: 2rem;
+      text-align: center;
+      color: #00f7ff;
+      margin-bottom: 30px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    /* Dropdown styles */
+    .dropdown {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .dropdown > button {
+      display: block;
+      width: 100%;
+      background: #00f7ff;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+      transition: background-color 0.3s, box-shadow 0.3s;
+      margin-bottom: 10px;
+    }
+    .dropdown > button:hover,
+    .dropdown > button:focus {
+      background: #00d3ff;
+      box-shadow: 0 0 25px rgba(0, 211, 255, 0.7);
+      outline: none;
+    }
+
+    /* Nested dropdown buttons */
+    .dropdown-content button {
+      background: #0a0a0a;
+      color: #00f7ff;
+      border: 1px solid #00f7ff;
+      border-radius: 8px;
+      padding: 10px 18px;
+      width: calc(100% - 40px);
+      margin: 8px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: left;
+      transition: background-color 0.25s, color 0.25s;
+      box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+    }
+    .dropdown-content button:hover,
+    .dropdown-content button:focus {
+      background: #00f7ff;
+      color: #000;
+      outline: none;
+    }
+
+    .icon-circle i {
+  color: #888888; /* initial tint color */
+  transition: color 0.3s ease;
+}
+
+.icon-box:hover .icon-circle i {
+  color: #00f7ff; /* tint changes on hover (example: Twitter blue) */
+}
+
+
+    .dropdown-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      margin-left: 20px;
+    }
+    .dropdown-content.show {
+      max-height: 1500px; /* enough to show content */
+      padding-bottom: 15px;
+      overflow-y: auto;
+    }
+
+    /* Video card inside dropdown */
+    .video-card {
+      background: #141414;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 20px;
+      box-shadow: 0 0 12px rgba(0, 247, 255, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .video-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(0, 247, 255, 0.5);
+    }
+
+    .video-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin: 10px 0 6px;
+      color: #00f7ff;
+    }
+    .video-desc, .video-meta {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin: 4px 0;
+    }
+    .video-meta {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    /* Video player styling */
+    .video-card video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #000;
+      outline: none;
+      box-shadow: 0 0 10px #00f7ff;
+      cursor: pointer;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .skill-badge {
+      background: #1e1e1e;
+      padding: 10px 15px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: #00f7ff;
+      box-shadow: 0 0 10px rgba(0,247,255,0.2);
+    }
+
+    .testimonial {
+      max-width: 700px;
+      margin: 0 auto;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #bbb;
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #00f7ff;
+      margin-top: 30px;
+    }
+
+    /* Hide hamburger by default (desktop) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #00f7ff;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  nav {
+    display: none; /* Hide menu by default on mobile */
+    flex-direction: column;
+    background: rgba(16, 16, 16, 0.95);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,247,255,0.3);
+  }
+
+  nav a {
+    padding: 10px;
+    text-align: center;
+    display: block;
+  }
+
+  nav.show {
+    display: flex; /* Show when toggled */
+  }
+
+  .menu-toggle {
+    display: block; /* Show hamburger icon */
+  }
+}
+
+
+    .contact-btn {
+  background-color: #00f7ff;
+  color: white;
+  border: none;
+  padding: 12px 45px;
+  font-size: 16px;
+  cursor: pointer;
+  transform: skew(-20deg); /* Keep shape */
+  display: inline-block;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-btn:hover {
+  background-color: #01aeb4;
+  box-shadow: 0 0 12px #01aeb4; /* Glow */
+  transform: skew(-20deg); /* Keep the skew on hover too */
+}
+
+.contact-btn span {
+  display: inline-block;
+  transform: skew(20deg); /* Keep text readable */
+}
+
+    .about, .contact {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9rem;
+      color: #555;
+      background: #101010;
+      border-top: 1px solid #2c2c2c;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        flex-direction: row;
+        text-align: left;
+      }
+      .hero-text {
+        margin-right: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader"><span>Loading YOUR BRAND NAME...</span></div>
+
+  <header>
+  <div class="logo">
+    <img src="https://res.cloudinary.com/dl7vrgenz/image/upload/v1747967163/ghummaneditor_h0v1sk.png" alt="Your Name 3D Artist Logo" />
+  </div>
+
+  <button class="menu-toggle" aria-label="Toggle menu">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home">
+  <section class="hero">
+    <div id="particles-js"></div>
+    <div class="hero-text">
+      <h1>A MASTER OF 3D.<br>ANIMATOR AND CREATOR</h1>
+      <p style="color: #00BFFF ;">Turning Raw Clips into Masterpieces</p>
+      <button class="contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <span>Contact</span>
+      </button>
+      
+    </div>
+    </section>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">Introduction</h2>
+    <div class="about">
+      <p>Welcome to my futuristic Animation protfolio. I’m a cinematic 3D Animator who crafts stories with rhythm, mood, and color. I blend 3D Animations, seamless cuts, and sound sync to create stunning visual narratives. whether you're a YouTuber who wants 3d in content, a brand who wants 3d scenarios, or a indie filmmaker.</p>
+      <div class="skills">
+        <div class="skill-badge">Blender</div>
+        <div class="skill-badge">Premiere Pro</div>
+        <div class="skill-badge">3D Artist</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2 class="section-title">Portfolio</h2>
+    <div class="dropdown">
+      <button aria-expanded="false" onclick="toggleDropdown('aspect-16-9', this)">Long form</button>
+      <div id="aspect-16-9" class="dropdown-content" aria-hidden="true">
+
+        <button aria-expanded="false" onclick="toggleDropdown('style1-16-9', this)">Fern Style documentry</button>
+        <div id="style1-16-9" class="dropdown-content" aria-hidden="true">
+        <div class="video-card">
+            <video controls preload="metadata" tabindex="0" >
+              <source src="https://res.cloudinary.com/dehulwyep/video/upload/v1775860888/video_1_kw4yuz.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-title">X TITLE</div>
+    <!--  <div class="video-meta">Price charged from client: $250 | Views: 12.5k</div> -->
+          </div>
+        </div>
+
+        <button aria-expanded="false" onclick="toggleDropdown('style3-16-9', this)">MagnatesMedia Style</button>
+        <div id="style3-16-9" class="dropdown-content" aria-hidden="true">
+        <div class="video-card">
+            <video controls preload="metadata" tabindex="0" >
+              <source src="https://res.cloudinary.com/dcuovm2ib/video/upload/v1755188799/0625_1_pberiy.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-title">Youtube talking head video</div>
+         <!--   <div class="video-meta">Price charged from client: $250 | Views: 12.5k</div> -->
+          </div>
+        </div>
+
+        
+
+
+
+
+
+     
+
+         
+      </div>
+       <button aria-expanded="false" onclick="toggleDropdown('aspect-9-16', this)">Short Form</button>
+      <div id="aspect-9-16" class="dropdown-content" aria-hidden="true">
+
+        <button aria-expanded="false" onclick="toggleDropdown('style1-9-16', this)">Example 1</button>
+        <div id="style1-9-16" class="dropdown-content" aria-hidden="true">
+            <div class="video-card">
+            <video controls preload="metadata" tabindex="0" >
+              <source src="https://res.cloudinary.com/dcuovm2ib/video/upload/v1755189857/.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-title">Video Intro | A Custom Made Intro</div>
+            <div class="video-desc">This is a intro made for a YouTube Based Video series.</div>
+         <!--   <div class="video-meta">Price charged from client: $250 | Views: 12.5k</div> -->
+          </div>
+        </div>
+    </div>
+    
+  </section>
+
+  <section id="testimonials">
+    <h2 class="section-title">Testimonials from Clients</h2>
+    <div class="testimonial">"Working with Your Name was a total game-changer. The pacing, the animations, the sound design... everything felt cinematic. My engagement shot up by 3x, and I finally feel proud of the content I post." - Content Creator (YouTuber).</div>
+    <div class="testimonial">"We’ve worked with dozens of 3d animators, but Your Name stands out. He’s fast, insanely creative, and detail-obsessed. No Matter if it’s a 20-second reel or a full YouTube video series, he delivers studio-level polished content every time, even on tight deadlines too." - Social Media Influencer.</div>
+    <div class="testimonial">"We hired Your Name for a product usage video, and the results blew us away. He really took a dry concept and turned it into a visually stunning, emotionally engaging piece that helped us close three new clients within days." - Startup Founder.</div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact">
+      <p>Interested in working together? Drop a message at my Instagaram<a href="https://www.instagram.com/YOURNAME" target="_blank" style="color:#00f7ff;">@YourName</a> or contact me through contacts below:</p>
+      <div class="contact-container">
+        <div class="social-icons">
+          <a href="https://www.instagram.com/yourname" target="_blank" class="icon-box">
+            <div class="icon-circle"><i class="fab fa-instagram"></i></div>
+            <div class="platform-name">Instagram</div>
+          </a>
+          <a href="https://discord.com/users/aaajjajajajaja" target="_blank" class="icon-box">
+            <div class="icon-circle"><i class="fab fa-discord"></i></div>
+            <div class="platform-name">Discord</div>
+          </a>
+          
+          <a href="mailto:youremail@gmail.com" target="_blank" class="icon-box">
+            <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+            <div class="platform-name">Email</div>
+          </a>
+        </div>
+      </div>
+  </section>
+
+  <footer>
+    &copy; 2025 EDITENTIA. All rights reserved.
+  </footer>
+
+  <!-- Particles.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <script>
+  document.querySelector(".menu-toggle").addEventListener("click", function() {
+    document.querySelector("nav").classList.toggle("show");
+  });
+</script>
+
+
+  <script>
+    // Loader
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      loader.style.opacity = '0';
+      setTimeout(() => loader.style.display = 'none', 600);
+    });
+
+    // Initialize particles.js
+    particlesJS('particles-js', {
+      "particles": {
+        "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#00f7ff" },
+        "shape": {
+          "type": "circle",
+          "stroke": { "width": 0, "color": "#000000" },
+          "polygon": { "nb_sides": 5 }
+        },
+        "opacity": { "value": 0.4, "random": true },
+        "size": { "value": 2, "random": true },
+        "line_linked": {
+          "enable": true,
+          "distance": 120,
+          "color": "#00f7ff",
+          "opacity": 0.15,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 1,
+          "direction": "none",
+          "random": true,
+          "straight": false,
+          "out_mode": "out",
+          "bounce": false
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": { "enable": true, "mode": "grab" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        },
+        "modes": {
+          "grab": { "distance": 140, "line_linked": { "opacity": 0.4 } },
+          "push": { "particles_nb": 4 }
+        }
+      },
+      "retina_detect": true
+    });
+
+    // Dropdown toggling - improved: close other open dropdowns at the same level
+    function toggleDropdown(id, btn) {
+      const dropdown = document.getElementById(id);
+      const isOpen = dropdown.classList.contains('show');
+      const parent = btn.parentElement;
+
+      // Close all siblings' dropdowns except current
+      Array.from(parent.children).forEach(child => {
+        if(child !== dropdown && child.tagName === 'DIV' && child.classList.contains('dropdown-content')) {
+          child.classList.remove('show');
+          const siblingBtn = child.previousElementSibling;
+          if(siblingBtn && siblingBtn.tagName === 'BUTTON') {
+            siblingBtn.setAttribute('aria-expanded', 'false');
+            child.setAttribute('aria-hidden', 'true');
+          }
+        }
+      });
+
+      // Toggle current dropdown
+      if(isOpen) {
+        dropdown.classList.remove('show');
+        btn.setAttribute('aria-expanded', 'false');
+        dropdown.setAttribute('aria-hidden', 'true');
+      } else {
+        dropdown.classList.add('show');
+        btn.setAttribute('aria-expanded', 'true');
+        dropdown.setAttribute('aria-hidden', 'false');
+      }
+    }
+  </script>
+</body>
+</html>
